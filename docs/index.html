@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>The Park Detailing</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Трёхфазная мойка The Park Detailing в Тбилиси, онлайн-запись. Проспект Чавчавадзе, 72А. Каждый день с 10:00 до 21:00.">
+<meta name="theme-color" content="#047fc3">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wdth,wght@62.5..100,400..800&family=Sofia+Sans:wght@400..800&family=Sofia+Sans+Extra+Condensed:wght@700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+<meta name="robots" content="noindex">
+</head>
+<body>
+<header class="top wrap">
+  <a class="logo" href="./" aria-label="The Park Detailing"><img src="logo.svg" alt="" width="90" height="58"><span>Detailing</span></a>
+  <nav><a href="#book" data-t="nav_book"></a><a href="#studio" data-t="nav_studio"></a><a href="#visit" data-t="nav_visit"></a></nav>
+  <div class="langs" role="group" aria-label="Language"><button data-lang="ka">ქარ</button><button data-lang="ru">Рус</button><button data-lang="en">Eng</button></div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap pitch">
+    <h1 data-t="h1"></h1>
+    <p data-t="lead"></p>
+    <a class="btn" href="#book" data-t="cta"></a>
+    <p class="next" id="next" aria-live="polite"></p>
+  </div>
+  <svg class="bays" viewBox="0 0 900 600" role="img" aria-labelledby="baysT"><title id="baysT">3 boxes</title>
+    <defs>
+      <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#0672b1"/><stop offset="1" stop-color="#04507d"/></linearGradient>
+      <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#6d93ad"/><stop offset="1" stop-color="#16262d"/></linearGradient>
+      <linearGradient id="sheen" x1="0" x2="1"><stop stop-color="#fff" stop-opacity=".38"/><stop offset=".42" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".26"/></linearGradient>
+      <g id="car">
+        <path d="M-72-96q-20-2-20 12l20 6zM72-96q20-2 20 12l-20 6z"/>
+        <path d="M-70-150C-68-196-38-206 0-206S68-196 70-150L75-60V110L71 164C67 196 38 202 0 202S-67 196-71 164L-75 110V-60Z"/>
+        <path d="M-70-150C-68-196-38-206 0-206S68-196 70-150L75-60V110L71 164C67 196 38 202 0 202S-67 196-71 164L-75 110V-60Z" fill="url(#sheen)"/>
+        <path d="M-46-190Q-40-140-52-98M46-190Q40-140 52-98M-54 150Q0 164 54 150" fill="none" stroke="#000" stroke-opacity=".22" stroke-width="3"/>
+        <path d="M-61-84Q0-116 61-84L49-32Q0-46-49-32Z" fill="url(#glass)"/>
+        <path d="M-51 98Q0 108 51 98L58 138Q0 152-58 138Z" fill="url(#glass)"/>
+        <path d="M-66-68L-55-22V88L-65 122ZM66-68L55-22V88L65 122Z" fill="#14242b"/>
+        <path d="M-66 28h12M66 28h-12" stroke="currentColor" stroke-width="7"/>
+        <path d="M-40-20Q0-30 40-20V80Q0 88-40 80Z" fill="#fff" fill-opacity=".09"/>
+        <path d="M-64-164Q-60-190-40-196L-46-176ZM64-164Q60-190 40-196L46-176Z" fill="#fff6d0"/>
+        <path d="M-66 172Q-62 192-42 196L-48 182ZM66 172Q62 192 42 196L48 182Z" fill="#c8231e"/>
+      </g>
+      <path id="shade" d="M-60-170H92L108 180Q100 226 60 226H-50Z" fill="#022c47" fill-opacity=".45"/>
+    </defs>
+    <rect width="900" height="600" fill="url(#floor)"/>
+    <g fill="#ffffff"><path d="M0 40h10v560H0zM295 40h10v560h-10zM595 40h10v560h-10zM890 40h10v560h-10z"/></g>
+    <g class="num" fill="#fff" text-anchor="middle"><text x="150" y="574">1</text><text x="450" y="574">2</text><text x="750" y="574">3</text></g>
+    <g transform="translate(150 262)"><use href="#shade"/><use href="#car" fill="#f7f9fa" color="#f7f9fa"/></g>
+    <g transform="translate(450 262)"><use href="#shade"/><use href="#car" fill="#46535e" color="#46535e"/></g>
+    <g transform="translate(750 262)"><use href="#shade"/><use href="#car" fill="#b4c3ce" color="#b4c3ce"/></g>
+    <image href="foam.webp" x="345" y="30" width="210" height="490"/>
+    <g fill="#a9d3ee"><path d="M22 20h256v16H22z"/><path d="M322 20h256v16H322zM622 20h256v16H622z"/></g>
+    <g id="water" stroke="#d8f3ff" stroke-linecap="round" fill="none"></g>
+  </svg>
+</section>
+
+<section class="wrap booking" id="book">
+  <div id="done" hidden tabindex="-1"></div>
+  <form id="form" novalidate>
+    <h2 data-t="book_h"></h2>
+    <fieldset><legend data-t="s_car"></legend><div class="cars" id="classes"></div></fieldset>
+    <fieldset><legend data-t="s_wash"></legend><div class="washes" id="washes"></div></fieldset>
+    <fieldset><legend data-t="s_extras"></legend><p class="hint" data-t="s_extras_hint"></p><div class="extras" id="extras"></div></fieldset>
+    <fieldset><legend data-t="s_time"></legend><p class="hint" data-t="pips"></p><div class="days" id="days"></div><div class="slots" id="slots" aria-live="polite"></div></fieldset>
+    <fieldset class="who"><legend data-t="s_who"></legend>
+      <label><span data-t="f_name"></span><input id="name" autocomplete="given-name" maxlength="60" required></label>
+      <label><span data-t="f_phone"></span><input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+995 5__ __ __ __" maxlength="30" required></label>
+      <label><span data-t="f_car"></span><input id="car" maxlength="80" autocomplete="off"></label>
+      <label><span data-t="f_note"></span><input id="note" maxlength="400" autocomplete="off"></label>
+    </fieldset>
+  </form>
+  <aside id="sum"><div id="sumText"></div><p id="err" role="alert"></p><button class="btn" form="form" id="go"></button></aside>
+</section>
+
+<section class="studio" id="studio"><div class="wrap">
+  <h2 data-t="studio_h"></h2><p data-t="studio_p"></p>
+  <ul id="studioList"></ul>
+  <a class="btn" href="tel:+995596502222"><span data-t="call"></span> +995 596 50 22 22</a>
+</div></section>
+
+<section class="wrap visit" id="visit">
+  <div class="addr"><h2 data-t="addr_h"></h2><p class="big" data-t="addr"></p><p data-t="entry"></p><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=41.7108206,44.7547378" data-t="route"></a></div>
+  <div><h2 data-t="visit_h"></h2><p class="big">10:00–21:00</p><p data-t="visit_p"></p></div>
+  <div><h2 data-t="phone_h"></h2><p class="big"><a href="tel:+995596502222">596 50 22 22</a></p><p data-t="phone_p"></p></div>
+</section>
+</main>
+<footer class="wrap"><span>The Park Detailing</span><span data-t="city"></span></footer>
+<script src="demo.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

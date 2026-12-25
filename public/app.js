@@ -1,7 +1,7 @@
 {
 const T = {
- ru:{nav_book:'Запись',nav_studio:'Детейлинг',nav_visit:'Контакты',h1:'Запишите машину на мойку',lead:'Выберите услуги и удобное время. Комплексная мойка занимает от 2 до 2,5 часов.',cta:'Выбрать время',next:'Ближайшее время:',
-  book_h:'Запись на мойку',s_car:'Какая у вас машина',s_wash:'Какая мойка нужна',s_extras:'Дополнительные услуги',s_extras_hint:'Можно не выбирать. Время указано сверх основной мойки.',in:'Салон',out:'Кузов и техника',
+ ru:{nav_book:'Запись',nav_studio:'Детейлинг',nav_visit:'Контакты',h1:'Трёхфазная мойка для вашей машины',lead:'Выберите услуги и удобное время. Комплексная мойка занимает от 2 до 2,5 часов.',cta:'Выбрать время',next:'Ближайшее время:',
+  book_h:'Запись на трёхфазную мойку',s_car:'Какая у вас машина',s_wash:'Какая мойка нужна',s_extras:'Дополнительные услуги',s_extras_hint:'Можно не выбирать. Время указано сверх основной мойки.',in:'Салон',out:'Кузов и техника',
   s_time:'День и время',s_who:'Ваши контакты',f_name:'Имя',f_phone:'Телефон',f_car:'Марка и номер машины',f_note:'Комментарий',
   noslots:'На этот день свободного времени нет. Выберите другой день.',loading:'Загружаем время…',pips:'Полоски под временем показывают, сколько боксов свободно.',go:'Записаться',choose:'Выбрать время',sending:'Записываем…',ready:'готово к',price:'Итого',lari:'₾',askprice:'Стоимость подскажет администратор',
   studio_h:'Детейлинг в студии',studio_p:'Эти работы занимают больше одного визита на мойку. Позвоните, и мастер назовёт срок и стоимость после осмотра.',call:'Позвонить',
@@ -9,8 +9,8 @@ const T = {
   ok_h:'Вы записаны',can_h:'Запись отменена',box:'Бокс',save:'Сохраните эту страницу: по ней можно посмотреть или отменить запись.',cal:'Добавить в календарь',cancel:'Отменить запись',again:'Записаться ещё раз',sure:'Точно отменить запись?',today:'сегодня',tomorrow:'завтра',h:'ч',m:'мин',free:'свободно боксов',
   e:{taken:'Это время только что заняли. Выберите другое.',bad_time:'Это время уже недоступно. Выберите другое.',bad_name:'Напишите имя, хотя бы две буквы.',bad_phone:'Проверьте номер телефона.',too_many:'На этот номер уже есть 3 активные записи. Позвоните нам, чтобы добавить ещё.',too_late:'Отменить онлайн уже нельзя. Позвоните нам.',not_found:'Запись не найдена. Проверьте ссылку.',x:'Не получилось связаться с сервером. Попробуйте ещё раз.'},
   studio:[['Полировка','Возвращаем блеск и убираем мелкие дефекты лака.'],['Керамическое покрытие','Защита кузова и долгий блеск.'],['Защитная плёнка','Закрывает кузов от царапин и сколов.'],['Глубокая химчистка','Сиденья, ковры и все поверхности салона.'],['Удаление вмятин','Без покраски.'],['Восстановление салона','Возвращаем вид изношенным деталям.']]},
- en:{nav_book:'Booking',nav_studio:'Detailing',nav_visit:'Contacts',h1:'Book your car wash',lead:'Pick your services and a time that suits you. A full wash takes 2 to 2.5 hours.',cta:'Choose a time',next:'Next available:',
-  book_h:'Book a wash',s_car:'What do you drive',s_wash:'Which wash do you need',s_extras:'Extra services',s_extras_hint:'Optional. The time shown is added to the main wash.',in:'Interior',out:'Body and engine',
+ en:{nav_book:'Booking',nav_studio:'Detailing',nav_visit:'Contacts',h1:'Three-phase wash for your car',lead:'Pick your services and a time that suits you. A full wash takes 2 to 2.5 hours.',cta:'Choose a time',next:'Next available:',
+  book_h:'Book a three-phase wash',s_car:'What do you drive',s_wash:'Which wash do you need',s_extras:'Extra services',s_extras_hint:'Optional. The time shown is added to the main wash.',in:'Interior',out:'Body and engine',
   s_time:'Day and time',s_who:'Your details',f_name:'Name',f_phone:'Phone',f_car:'Car model and plate',f_note:'Comment',
   noslots:'No free times on this day. Please choose another day.',loading:'Loading times…',pips:'The bars under each time show how many boxes are free.',go:'Book now',choose:'Choose a time',sending:'Booking…',ready:'ready by',price:'Total',lari:'₾',askprice:'Ask our staff about the price',
   studio_h:'Studio detailing',studio_p:'This work takes longer than a wash visit. Call us, and after an inspection we will tell you the time and price.',call:'Call',
@@ -18,8 +18,8 @@ const T = {
   ok_h:'You are booked',can_h:'Booking cancelled',box:'Box',save:'Save this page: you can use it to view or cancel your booking.',cal:'Add to calendar',cancel:'Cancel booking',again:'Book again',sure:'Cancel this booking?',today:'today',tomorrow:'tomorrow',h:'h',m:'min',free:'boxes free',
   e:{taken:'Someone just took this time. Please choose another.',bad_time:'This time is no longer available. Please choose another.',bad_name:'Enter your name, at least two letters.',bad_phone:'Please check the phone number.',too_many:'This number already has 3 active bookings. Call us to add more.',too_late:'It is too late to cancel online. Please call us.',not_found:'Booking not found. Please check the link.',x:'Could not reach the server. Please try again.'},
   studio:[['Polishing','Restores gloss and removes small paint defects.'],['Ceramic coating','Body protection and lasting shine.'],['Protective film','Shields the body from scratches and chips.'],['Deep dry cleaning','Seats, carpets and every interior surface.'],['Dent removal','No repainting.'],['Interior restoration','Brings worn parts back to life.']]},
- ka:{nav_book:'ჩაწერა',nav_studio:'დეტეილინგი',nav_visit:'კონტაქტი',h1:'ჩაწერეთ მანქანა რეცხვაზე',lead:'აირჩიეთ სერვისები და თქვენთვის მოსახერხებელი დრო. კომპლექსურ რეცხვას 2-დან 2,5 საათამდე სჭირდება.',cta:'დროის არჩევა',next:'უახლოესი დრო:',
-  book_h:'რეცხვაზე ჩაწერა',s_car:'რა მანქანა გყავთ',s_wash:'რომელი რეცხვა გჭირდებათ',s_extras:'დამატებითი სერვისები',s_extras_hint:'არჩევა სავალდებულო არ არის. მითითებული დრო ემატება ძირითად რეცხვას.',in:'სალონი',out:'ძარა და ტექნიკა',
+ ka:{nav_book:'ჩაწერა',nav_studio:'დეტეილინგი',nav_visit:'კონტაქტი',h1:'სამფაზიანი რეცხვა თქვენი მანქანისთვის',lead:'აირჩიეთ სერვისები და თქვენთვის მოსახერხებელი დრო. კომპლექსურ რეცხვას 2-დან 2,5 საათამდე სჭირდება.',cta:'დროის არჩევა',next:'უახლოესი დრო:',
+  book_h:'სამფაზიან რეცხვაზე ჩაწერა',s_car:'რა მანქანა გყავთ',s_wash:'რომელი რეცხვა გჭირდებათ',s_extras:'დამატებითი სერვისები',s_extras_hint:'არჩევა სავალდებულო არ არის. მითითებული დრო ემატება ძირითად რეცხვას.',in:'სალონი',out:'ძარა და ტექნიკა',
   s_time:'დღე და დრო',s_who:'თქვენი კონტაქტი',f_name:'სახელი',f_phone:'ტელეფონი',f_car:'მანქანის მარკა და ნომერი',f_note:'კომენტარი',
   noslots:'ამ დღეს თავისუფალი დრო არ არის. აირჩიეთ სხვა დღე.',loading:'დრო იტვირთება…',pips:'დროის ქვეშ ხაზები აჩვენებს, რამდენი ბოქსია თავისუფალი.',go:'ჩაწერა',choose:'დროის არჩევა',sending:'იწერება…',ready:'მზად იქნება',price:'სულ',lari:'₾',askprice:'ფასს ადმინისტრატორი გეტყვით',
   studio_h:'დეტეილინგი სტუდიაში',studio_p:'ამ სამუშაოებს რეცხვაზე მეტი დრო სჭირდება. დაგვირეკეთ და დათვალიერების შემდეგ ვადასა და ფასს გეტყვით.',call:'დარეკვა',
@@ -123,11 +123,11 @@ function drawDone() {
     b.price != null ? h('p', {}, `${t.price}: ${money(b.price)}`) : null,
     off ? null : h('p', {}, t.save), h('p', { id: 'doneErr', role: 'alert' }),
     h('div', { className: 'acts' },
-      off || !b.can_cancel ? null : h('a', { className: 'btn', href: link + '.ics' }, t.cal),
+      off || !b.can_cancel || window.DEMO ? null : h('a', { className: 'btn', href: link + '.ics' }, t.cal),
       b.can_cancel ? h('button', { type: 'button', className: 'btn ghost', async onclick() {
         if (!confirm(t.sure)) return;
         try { shown = await api(link + '/cancel', {}); drawDone() } catch (e) { $('doneErr').textContent = say(e) } } }, t.cancel) : null,
-      h('a', { className: 'btn ghost', href: '/#book', onclick(e) { e.preventDefault(); history.replaceState(null, '', '/'); shown = null; start = null; $('done').hidden = true; $('book').classList.remove('is-done'); load() } }, t.again))].filter(Boolean));
+      h('a', { className: 'btn ghost', href: '#book', onclick(e) { e.preventDefault(); history.replaceState(null, '', location.pathname); shown = null; start = null; $('done').hidden = true; $('book').classList.remove('is-done'); load() } }, t.again))].filter(Boolean));
   $('done').hidden = false; $('book').classList.add('is-done');
 }
 $('form').onsubmit = async ev => {
@@ -140,7 +140,7 @@ $('form').onsubmit = async ev => {
   $('go').disabled = true; $('go').textContent = t.sending; $('err').textContent = '';
   try {
     shown = await api('/api/bookings', { day, start, wash, cls, extras: [...picked], name: $('name').value, phone: $('phone').value, car: $('car').value, note: $('note').value });
-    history.replaceState(null, '', '/?b=' + shown.token); drawDone(); $('done').focus({ preventScroll: true }); $('book').scrollIntoView();
+    history.replaceState(null, '', '?b=' + shown.token); drawDone(); $('done').focus({ preventScroll: true }); $('book').scrollIntoView();
   } catch (e) {
     if (e.message === 'bad_phone' || e.message === 'bad_name') bad(e.message.slice(4), e.message); else $('err').textContent = say(e);
     if (e.message === 'taken' || e.message === 'bad_time') { start = null; load(true); $('days').closest('fieldset').scrollIntoView() }
@@ -150,10 +150,8 @@ $('form').onsubmit = async ev => {
 for (const b of document.querySelectorAll('[data-lang]')) b.onclick = () => { lang = b.dataset.lang; store.set('lang', lang); draw() };
 document.addEventListener('visibilitychange', () => { if (!document.hidden && cat && !shown) load() });
 
-/* пена и вода на рисунке боксов */
+/* вода на рисунке боксов */
 { let s = 7; const rnd = () => (s = s * 16807 % 2147483647) / 2147483647;
-  const foam = Array.from({ length: 74 }, () => { const y = 90 + rnd() * 300, x = 450 + (rnd() - .5) * 150; return [x, y, 9 + rnd() * 21] });
-  $('foam').innerHTML = foam.map(([x, y, r]) => `<circle cx="${x + 3}" cy="${y + 4}" r="${r}" fill="#b4cfe0"/>`).join('') + foam.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff"/>`).join('');
   $('water').innerHTML = Array.from({ length: 46 }, () => { const x = 40 + rnd() * 220, y = 44 + rnd() * 330, l = 10 + rnd() * 26; return `<path d="M${x} ${y}v${l}" stroke-width="${2 + rnd() * 3}" opacity="${.45 + rnd() * .5}"/>` }).join(''); }
 
 draw();
