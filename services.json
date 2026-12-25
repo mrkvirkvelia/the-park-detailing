@@ -1,0 +1,29 @@
+{
+ "classes":[
+  {"id": "sedan", "ru": "Седан, хэтчбек", "ka": "სედანი, ჰეტჩბეკი", "en": "Sedan, hatchback"},
+  {"id": "suv", "ru": "Джип, кроссовер", "ka": "ჯიპი, კროსოვერი", "en": "SUV, crossover"},
+  {"id": "van", "ru": "Минивэн, 3 ряда", "ka": "მინივენი, 3 რიგი", "en": "Minivan, 3 rows"}],
+ "washes":[
+  {"id": "full", "mins": [120, 150, 150], "prices": [80, 90, 120], "ru": "Комплексная мойка", "ka": "კომპლექსური რეცხვა", "en": "Full wash", "d_ru": "Кузов и салон", "d_ka": "ძარა და სალონი", "d_en": "Exterior and interior"},
+  {"id": "body", "mins": [60, 60, 60], "prices": [60, 70, 70], "ru": "Мойка кузова", "ka": "ძარის რეცხვა", "en": "Exterior wash", "d_ru": "Только снаружи", "d_ka": "მხოლოდ გარედან", "d_en": "Outside only"}],
+ "extras":[
+  {"id": "leather", "min": 30, "group": "in", "prices": [200, 200, 200], "ru": "Чистка кожи", "ka": "ტყავის წმენდა", "en": "Leather cleaning"},
+  {"id": "leathercond", "min": 30, "group": "in", "prices": [100, 100, 100], "ru": "Кондиционер для кожи", "ka": "ტყავის კონდიციონერი", "en": "Leather conditioner"},
+  {"id": "wheel", "min": 15, "group": "in", "prices": [100, 100, 100], "ru": "Чистка обычного руля", "ka": "ჩვეულებრივი საჭის წმენდა", "en": "Standard steering wheel cleaning", "one": "wheel"},
+  {"id": "alcside", "min": 15, "group": "in", "prices": [50, 50, 50], "ru": "Руль с алькантарой по бокам", "ka": "საჭე, ალკანტარა გვერდებზე", "en": "Steering wheel, Alcantara sides", "one": "wheel"},
+  {"id": "alcfull", "min": 30, "group": "in", "prices": [150, 150, 150], "ru": "Руль полностью в алькантаре", "ka": "საჭე, მთლიანად ალკანტარა", "en": "Steering wheel, full Alcantara", "one": "wheel"},
+  {"id": "engine", "min": 30, "group": "out", "prices": [150, 150, 150], "ru": "Мойка двигателя", "ka": "ძრავის რეცხვა", "en": "Engine bay wash"},
+  {"id": "rain", "min": 15, "group": "out", "prices": [100, 100, 100], "ru": "Антидождь на лобовое", "ka": "ანტიწვიმა საქარე მინაზე", "en": "Rain repellent, windshield", "one": "rain"},
+  {"id": "rainall", "min": 30, "group": "out", "prices": [200, 200, 200], "ru": "Антидождь на все стёкла", "ka": "ანტიწვიმა ყველა მინაზე", "en": "Rain repellent, all glass", "one": "rain"},
+  {"id": "plastic", "min": 15, "group": "in", "ru": "Уход за пластиком салона", "ka": "სალონის პლასტიკის მოვლა", "en": "Interior plastic care", "prices": [null, null, null], "off": true},
+  {"id": "seats", "min": 90, "group": "in", "ru": "Химчистка сидений", "ka": "სავარძლების ქიმწმენდა", "en": "Seat dry cleaning", "prices": [null, null, null], "off": true},
+  {"id": "pet", "min": 30, "group": "in", "ru": "Удаление шерсти животных", "ka": "ცხოველის ბეწვის მოცილება", "en": "Pet hair removal", "prices": [null, null, null], "off": true},
+  {"id": "trunk", "min": 15, "group": "in", "ru": "Чистка багажника", "ka": "საბარგულის წმენდა", "en": "Trunk cleaning", "prices": [null, null, null], "off": true},
+  {"id": "ozone", "min": 30, "group": "in", "ru": "Озонирование, удаление запахов", "ka": "ოზონირება, სუნის მოცილება", "en": "Ozone odour removal", "prices": [null, null, null], "off": true},
+  {"id": "wax", "min": 15, "group": "out", "ru": "Воск для кузова", "ka": "ძარის ცვილი", "en": "Body wax", "prices": [null, null, null], "off": true},
+  {"id": "clay", "min": 30, "group": "out", "ru": "Очистка кузова глиной", "ka": "ძარის წმენდა თიხით", "en": "Clay bar treatment", "prices": [null, null, null], "off": true},
+  {"id": "tar", "min": 15, "group": "out", "ru": "Удаление битума и насекомых", "ka": "ბიტუმისა და მწერების მოცილება", "en": "Tar and insect removal", "prices": [null, null, null], "off": true},
+  {"id": "wheels", "min": 15, "group": "out", "ru": "Глубокая чистка дисков", "ka": "დისკების ღრმა წმენდა", "en": "Deep wheel cleaning", "prices": [null, null, null], "off": true},
+  {"id": "tires", "min": 0, "group": "out", "ru": "Чернение шин", "ka": "საბურავების გაშავება", "en": "Tire dressing", "prices": [null, null, null], "off": true},
+  {"id": "under", "min": 15, "group": "out", "ru": "Мойка днища и арок", "ka": "ძირისა და თაღების რეცხვა", "en": "Underbody and arch wash", "prices": [null, null, null], "off": true}]
+}
