@@ -36,7 +36,9 @@ window.fetch = async (url, o) => {
   catch (e) { return new Response(JSON.stringify({ error: e.error || 'x' }), { status: e.status || 500 }) }
 };
 const NOTE = { ru: 'Пробная версия: можно всё нажимать, но запись никуда не отправляется.', en: 'Preview: try everything, bookings are not sent anywhere.', ka: 'საცდელი ვერსია: ყველაფრის გამოცდა შეგიძლიათ, ჩაწერა არსად იგზავნება.' };
-const bar = document.createElement('p'); bar.className = 'demo'; document.body.prepend(bar);
-const say = () => { bar.textContent = NOTE[document.documentElement.lang] || NOTE.ru }; say();
+const bar = document.createElement('p'); bar.className = 'demo'; document.querySelector('.book-head').append(bar);
+const notice = bar.cloneNode();
+document.querySelector('#done').before(notice);
+const say = () => { notice.textContent = bar.textContent = NOTE[document.documentElement.lang] || NOTE.ru }; say();
 new MutationObserver(say).observe(document.documentElement, { attributeFilter: ['lang'] });
 }
