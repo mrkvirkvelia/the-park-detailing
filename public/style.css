@@ -88,6 +88,7 @@ aside{position:sticky;top:20px;align-self:start;background:var(--tint);border-ra
 .visit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;padding-block:clamp(48px,6vw,88px)}
 .visit h2{font:600 19px/1.3 var(--body)!important;color:var(--soft)}
 .big{font-size:clamp(52px,7.5vw,100px);margin:8px 0 10px;white-space:nowrap}.big a{text-decoration:none}
+.addr{grid-column:1/-1}.addr .big{white-space:normal;text-wrap:balance}:lang(ka) .addr .big{font-size:clamp(32px,4.6vw,60px);line-height:1.15}.addr p:not(.big){font-size:20px;margin:0 0 22px}.addr .btn{min-width:240px}
 .visit p:last-child{margin:0;max-width:44ch}
 footer{background:var(--blue);color:#fff;display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;padding-block:24px calc(24px + env(safe-area-inset-bottom,0px))}
 

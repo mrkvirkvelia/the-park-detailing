@@ -74,6 +74,7 @@ class T(unittest.TestCase):
         want = dict(leather=200, leathercond=100, engine=150, rain=100, rainall=200, wheel=100, alcside=50, alcfull=150)
         self.assertEqual({e["id"]: e["prices"][0] for e in s.catalog(self.c)["extras"] if e["active"]}, want)
         self.assertEqual(s.quote(self.c, "full", "suv", ["leather", "engine"])[:2], (210, 440))
+        self.assertEqual(s.quote(self.c, "body", "sedan", ["rain"])[:2], (120, 160))
         for bad in (["rain", "rainall"], ["wheel", "alcfull"], ["wax"]):
             with self.assertRaises(s.Bad):
                 q("full", "sedan", bad)

@@ -231,6 +231,7 @@ def ics(r):
         "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//The Park Detailing//Booking//EN", "BEGIN:VEVENT",
         f"UID:{r['id']}-{r['day']}@park-detailing", f"DTSTAMP:{f(now())}", f"DTSTART:{f(start)}",
         f"DTEND:{f(start + timedelta(minutes=r['dur']))}", f"SUMMARY:The Park Detailing, box {r['box']}",
+        "LOCATION:72A Chavchavadze Ave\\, entrance from 11 Mosashvili St\\, Tbilisi", "GEO:41.7108206;44.7547378",
         "BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:The Park Detailing", "TRIGGER:-PT1H", "END:VALARM",
         "END:VEVENT", "END:VCALENDAR", ""])
 
