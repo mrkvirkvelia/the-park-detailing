@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="../fonts/fonts.css">
 <link rel="stylesheet" href="../style.css?v=44d08c370c">
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="v2.css">
+<link rel="stylesheet" href="v2.css?v=layout1">
 </head>
 <body id="home">
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -96,7 +96,14 @@
       <div id="offers"></div>
       <p class="hint" data-t="clubNote"></p>
     </fieldset>
-    <fieldset id="schedule"><legend data-t="s_time"></legend><p id="availability" aria-live="polite"></p><p class="hint" data-t="pips"></p><div class="days" id="days"></div><div class="slots" id="slots" aria-live="polite"></div></fieldset>
+    <fieldset id="schedule">
+      <legend data-t="s_time"></legend>
+      <p id="availability" aria-live="polite"></p>
+      <div id="weekdays" aria-hidden="true"></div>
+      <div class="days" id="days"></div>
+      <p class="hint" data-t="pips"></p>
+      <div class="slots" id="slots" aria-live="polite"></div>
+    </fieldset>
     <fieldset class="who" id="contact"><legend data-t="s_who"></legend>
       <div class="try"><span data-t="dummy"></span><button type="button" data-t="fill" id="fill"></button></div>
       <label><span data-t="f_name"></span><input id="name" autocomplete="off" maxlength="60" required></label>
@@ -131,7 +138,7 @@
 <script src="translations.js"></script>
 <script src="offers.js"></script>
 <script src="metrics.js"></script>
-<script src="app.js"></script>
+<script src="app.js?v=layout1"></script>
 <script src="../rinse.js"></script>
 </body>
 </html>

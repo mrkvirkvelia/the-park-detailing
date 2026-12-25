@@ -113,7 +113,7 @@ function renderExtras() {
     $('related').replaceChildren(block('',tag('b',e[lang]),tag('p',old ? t.replaceRain : t.condition)),
       button(()=>changeExtra(crossSell),delta(diff)+' →'));
   }
-  const order = plan === 'Premium' ? ['leather','rain','wheel'] : plan === 'Start' ? ['rain','wheel','leather'] : ['rain','leather','wheel'];
+  const order = ['rain','leather','wheel'];
   $('suggestions').replaceChildren(...order.map(id=>{
     const e = extra(id), selected = ids.includes(id);
     const show = choice(id===preview,()=>{ preview=id; compare() },
@@ -146,14 +146,23 @@ function renderTimes() {
   $('next').replaceChildren(...(next?[tag('span',t.next),tag('b',human(next.day)+', '+hm(next.start))]:[]));
   $('availability').replaceChildren(tag('b',human(day)+' · '+t.available+' — '+free.length));
   if (!free.length && next) $('availability').append(button(()=>pickDay(next.day),t.nextDay+' · '+human(next.day)+', '+hm(next.start)));
-  const left = $('days').scrollLeft;
-  $('days').replaceChildren(...Array.from({length:31},(_,i)=>{
-    const d = plus(today,i);
-    return choice(d===day,()=>pickDay(d),tag('small',fmt(d,{weekday:'short'})),tag('b',Number(d.slice(-2))),tag('small',fmt(d,{month:'short'})));
-  }));
-  const chosen = $('days').querySelector('[aria-pressed=true]');
-  $('days').scrollLeft = chosen && (chosen.offsetLeft < left || chosen.offsetLeft + chosen.clientWidth > left + $('days').clientWidth)
-    ? chosen.offsetLeft - $('days').clientWidth/2 : left;
+  const days = $('days');
+  // Keep the calendar and keyboard focus in place during price and availability updates.
+  if (days.dataset.today !== today || days.lang !== lang) {
+    days.dataset.today = today;
+    days.lang = lang;
+    $('weekdays').replaceChildren(...Array.from({length:7},(_,i)=>
+      tag('small',fmt(plus(today,i),{weekday:'short'}))));
+    days.replaceChildren(...Array.from({length:31},(_,i)=>{
+      const d = plus(today,i);
+      const cell = choice(d===day,()=>pickDay(d),tag('b',Number(d.slice(-2))),
+        tag('small',fmt(d,{month:'short'}).replace(/\.$/,'')));
+      cell.dataset.date = d;
+      cell.setAttribute('aria-label',fmt(d,{weekday:'long'})+', '+fmt(d,{day:'numeric',month:'long'}));
+      return cell;
+    }));
+  }
+  for (const cell of days.children) cell.setAttribute('aria-pressed',cell.dataset.date===day);
   $('slots').replaceChildren(...(free.length ? all.map(s=>{
     const label = hm(s.start)+', '+t.free+' '+s.bays.length;
     const b = choice(s.start===start,()=>{
@@ -196,7 +205,12 @@ const panel=$('panel');
 function openPanel(title,...content) {
   $('panelTitle').textContent=title;
   $('panelBody').replaceChildren(...content);
-  if (!panel.open) panel.showModal();
+  if (!panel.open) {
+    // Only reserve space for a scrollbar that actually takes up layout width.
+    const root = document.documentElement;
+    root.style.setProperty('--scrollbar', Math.max(0, window.innerWidth - root.clientWidth) + 'px');
+    panel.showModal();
+  }
   panel.scrollTop=0;
 }
 $('close').onclick=()=>panel.close();

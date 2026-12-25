@@ -1,3 +1,10 @@
+/* Lock horizontal page gestures while keeping vertical scrolling and pinch zoom. */
+html { overflow-x:hidden; overscroll-behavior-x:none }
+body { overflow-x:clip; touch-action:pan-y pinch-zoom; overflow-wrap:anywhere }
+html:has(dialog[open]) { overflow-y:hidden; padding-inline-end:var(--scrollbar,0px) }
+.hero,.stage,#split { overflow:clip }
+.actions .btn:hover svg { transform:none }
+#quick svg { margin-right:4px }
 .testbar { background:#101827; color:#dce9ff; font-size:13px }
 .testbar .wrap,.testbar button,.testbar strong,#quick,.plan-price,#upgrade,.compare-top,.compare-bottom,.loyalty,.stamps,.try,.statrow,dialog header,.panel-actions { display:flex; align-items:center; gap:12px }
 .testbar strong { margin-right:auto; color:#85baff; letter-spacing:.07em }
@@ -34,7 +41,7 @@ nav { gap:2vw }
 .rec small { font-size:13px }
 .rec button+button { position:absolute; right:12px; top:12px; width:36px; height:36px; background:white; color:var(--ink); border-radius:50%; font-size:24px; box-shadow:0 2px 12px #0002; border:0 }
 .rec button+button[aria-pressed=true],.rec button+button:hover { background:var(--blue)!important; color:white!important; font-size:20px }
-.rec button+button:hover { transform:scale(1.06) }
+
 .rain { --row:0% }
 .leather { --row:50% }
 .wheel { --row:100% }
@@ -47,8 +54,9 @@ nav { gap:2vw }
 #split .original { position:absolute; inset:0; background-image:url(before.webp); clip-path:inset(0 calc(100% - var(--at)) 0 0) }
 #split span { position:absolute; top:14px; left:16px; font-weight:600; border-radius:6px; font-size:13px; padding:4px 9px; background:#070c18b8; pointer-events:none }
 #split span+span { left:auto; right:16px }
-#split i { position:absolute; inset:0 auto 0 var(--at); width:2px; background:white; box-shadow:0 0 8px #0006; pointer-events:none }
-#split i b { position:absolute; left:1px; top:50%; transform:translate(-50%,-50%); background:white; color:var(--ink); border-radius:50%; font:600 23px/1 Arial,sans-serif; width:44px; height:44px; display:grid; place-items:center; white-space:pre; box-shadow:0 2px 15px #0004 }
+#split i { position:absolute; inset:0; pointer-events:none }
+#split i::before { content:""; position:absolute; inset:0 auto 0 min(var(--at),100% - 2px); width:2px; background:white; box-shadow:0 0 8px #0006 }
+#split i b { position:absolute; left:clamp(22px,var(--at),100% - 22px); top:50%; transform:translate(-50%,-50%); background:white; color:var(--ink); border-radius:50%; font:600 23px/1 Arial,sans-serif; width:44px; height:44px; display:grid; place-items:center; white-space:pre; box-shadow:0 2px 15px #0004 }
 #slider { position:absolute; inset:0; margin:0; padding:0; opacity:0; height:100%; cursor:ew-resize; touch-action:pan-y }
 #split:focus-within i b { outline:3px solid var(--accent) }
 .compare-bottom p { margin-top:4px }
@@ -63,11 +71,32 @@ aside { max-height:calc(100dvh - 48px); overflow-y:auto }
 #done ul,dialog ul { list-style:none; padding:12px 0; margin-top:12px }
 #done .loyalty { margin-top:18px; background:#182133 }
 .loyalty { background:radial-gradient(ellipse at 100% 90%,#164cad,transparent 70%),#0c1426 }
-.stamps { flex:none; gap:7px }
+.stamps { flex:none; max-width:100%; gap:7px }
 .stamps span { width:30px; height:30px; display:grid; place-items:center; border:1px dashed #ffffff80; font-size:13px; color:#ddeaff; border-radius:50% }
 .stamps .earned { background:white; color:#0449ca }
 .stamps span:last-child { background:#ffda7a; color:#161929; font-size:17px; border:none }
 #club .hint { font-size:14px; margin:14px 0 0 }
+/* Every date stays in the same column, with no sliding or scroll snapping. */
+#weekdays,#days {
+  display:grid;
+  grid-template-columns:repeat(7,minmax(0,1fr));
+  gap:clamp(4px,1vw,8px);
+  text-align:center;
+}
+#weekdays { margin-bottom:7px; text-transform:capitalize }
+#weekdays small { font-weight:550 }
+#days { margin:0; padding:0; overflow:visible; scroll-snap-type:none }
+#days button {
+  width:100%; display:flex; align-items:center; justify-content:center;
+  min-height:46px; gap:5px; padding:4px 0; border-radius:10px; scroll-snap-align:none;
+}
+#days b { font-size:18px; font-weight:650; font-variant-numeric:tabular-nums }
+#days small { font-size:12px }
+#schedule .hint { margin:20px 0 0 }
+@media(max-width:600px) {
+  #days button { flex-direction:column; gap:0; min-height:52px }
+  #days small { font-size:11px }
+}
 #availability { margin:0 0 14px; color:#046e4c; font-size:15px }
 #availability b { font-weight:550; display:block }
 #availability b::first-letter { text-transform:uppercase }
@@ -76,7 +105,7 @@ aside { max-height:calc(100dvh - 48px); overflow-y:auto }
 .try button { flex:none; max-width:50% }
 dialog { width:min(94vw,580px); padding:0; border:none; border-radius:20px; max-height:88dvh; color:var(--ink); overscroll-behavior:contain }
 dialog::backdrop { background:#02050bb0; backdrop-filter:blur(5px) }
-body:has(dialog[open]) { overflow:hidden }
+dialog { overflow-x:hidden; touch-action:pan-y pinch-zoom }
 dialog header { position:sticky; top:0; background:white; padding:14px 24px; border-bottom:1px solid var(--line); z-index:1 }
 dialog h3 { font-size:23px; letter-spacing:-.04em }
 dialog header button { width:40px; height:40px; border-radius:50%; background:var(--soft); font-size:24px }
@@ -109,7 +138,12 @@ dialog .total b { color:var(--ink) }
   .bar { gap:15px }
 }
 @media(max-width:980px) {
-  aside { max-height:none; overflow:visible; grid-template-columns:1fr auto auto }
+  #menu { margin-right:0 }
+  /* The total spans the full screen without extending outside its parent. */
+  .booking:not(.is-done) { margin-inline:0 }
+  .book-head,#form { margin-inline:var(--gutter) }
+  aside { margin-inline:0; max-height:none; overflow:visible; grid-template-columns:1fr auto auto }
+  #go { width:clamp(150px,23vw,190px) }
   #review { display:block; font-size:13px; color:#a6ceff; text-decoration:underline }
   .pitch { padding-block:32px }
   .lead { max-width:37vw }
@@ -134,7 +168,7 @@ dialog .total b { color:var(--ink) }
   #want { max-width:100% }
   #review { grid-column:1; grid-row:3; text-align:left; font-size:12px }
   #sumText { grid-column:1; grid-row:2 }
-  #go { grid-column:2; grid-row:2/4 }
+  #go { grid-column:2; grid-row:2/4; width:clamp(140px,46vw,190px); padding-inline:10px }
   aside { grid-template-columns:1fr auto; row-gap:3px; padding-block:10px calc(10px + env(safe-area-inset-bottom)) }
   #upgrade,.loyalty { padding:16px }
   #upgrade { flex-wrap:wrap }
@@ -178,6 +212,8 @@ dialog .total b { color:var(--ink) }
 }
 @media(max-width:375px) {
   .testbar strong span { display:none }
+  footer .wrap { gap:8px }
+  footer a { flex:none }
   .actions .btn { font-size:14px; padding-inline:11px }
   .stamps { gap:6px }
   .stamps span { width:28px; height:28px }
