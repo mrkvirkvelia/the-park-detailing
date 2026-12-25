@@ -1,0 +1,193 @@
+.testbar { background:#101827; color:#dce9ff; font-size:13px }
+.testbar .wrap,.testbar button,.testbar strong,#quick,.plan-price,#upgrade,.compare-top,.compare-bottom,.loyalty,.stamps,.try,.statrow,dialog header,.panel-actions { display:flex; align-items:center; gap:12px }
+.testbar strong { margin-right:auto; color:#85baff; letter-spacing:.07em }
+.testbar strong span { font-weight:450; color:#dce9ff; letter-spacing:0 }
+.testbar button { font-weight:500; padding:9px 0 9px 16px; gap:6px }
+.testbar button:hover,#quick:hover { color:#8ec0ff }
+.testbar b { font-size:11px; min-width:18px; border-radius:6px; background:#354360 }
+.testbar svg { color:#79adff; width:16px; height:16px }
+nav { gap:2vw }
+#quick { width:fit-content; font-size:clamp(14px,1.11vw,19px); font-weight:550; margin-top:14px; gap:9px }
+#quick span:first-child { color:#fbd074; font-size:1.15em }
+#quick svg { width:17px; height:17px; transform:rotate(-35deg) }
+.pitch { padding-top:clamp(42px,4vw,72px) }
+.actions { margin-top:clamp(22px,1.95vw,36px) }
+.meta { margin-top:clamp(42px,3.8vw,68px) }
+#plans,#suggestions { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px }
+#plans { padding-top:12px }
+#plans button { display:grid; grid-template-rows:auto 1fr auto; gap:9px; text-align:left; padding:23px 16px 16px; position:relative }
+#plans button:after { content:""; position:absolute; right:12px; top:14px; border-radius:50%; box-shadow:0 0 0 1px #b8c5d7; width:14px; height:14px }
+#plans [aria-pressed=true]:after { background:var(--blue); box-shadow:0 0 0 1px var(--blue),inset 0 0 0 3px white }
+#plans b { font-size:clamp(20px,1.7vw,29px); letter-spacing:-.04em }
+.best { font-weight:600; color:white; background:var(--blue); padding:5px 10px; border-radius:9px; font-size:12px; position:absolute; top:-13px; left:14px }
+.plan-price { flex-wrap:wrap; gap:4px 12px; color:var(--muted); font-size:13px; padding-top:12px; border-top:1px solid var(--line) }
+.plan-price strong { font-size:24px; color:var(--ink); letter-spacing:-.04em }
+#upgrade,.loyalty,.try,.compare-top,.compare-bottom,dialog header,.statrow,.panel-actions { justify-content:space-between }
+#upgrade,.loyalty { border-radius:16px; padding:20px 22px; color:white }
+#upgrade { background:linear-gradient(110deg,#044ddb,#1178ff); margin-top:14px }
+#upgrade b,.loyalty strong { font-size:20px; letter-spacing:-.02em }
+#upgrade p,.loyalty p { font-size:14px; opacity:.85; margin-top:2px }
+#upgrade button { color:#084fcc; background:#fff; padding:13px 15px; font-size:15px; border:none; border-radius:10px }
+.rec { position:relative; display:grid }
+.rec button:first-child { display:flex; height:100%; flex-direction:column; text-align:left; padding:6px 6px 12px; align-items:flex-start; gap:4px; width:100% }
+.rec b,.rec small { padding-inline:6px }
+.rec small { font-size:13px }
+.rec button+button { position:absolute; right:12px; top:12px; width:36px; height:36px; background:white; color:var(--ink); border-radius:50%; font-size:24px; box-shadow:0 2px 12px #0002; border:0 }
+.rec button+button[aria-pressed=true],.rec button+button:hover { background:var(--blue)!important; color:white!important; font-size:20px }
+.rec button+button:hover { transform:scale(1.06) }
+.rain { --row:0% }
+.leather { --row:50% }
+.wheel { --row:100% }
+.thumb,#split>div { background:url(after.webp) center var(--row)/100% auto no-repeat; width:100%; aspect-ratio:2.01 }
+.thumb { display:block; border-radius:9px; margin-bottom:5px }
+.comparison { margin-top:16px; background:var(--ink); border-radius:16px; color:white; overflow:hidden }
+.compare-top,.compare-bottom { padding:16px 20px }
+.comparison small,.compare-bottom p { color:#bec7d7; font-size:14px }
+#split { position:relative; overflow:hidden; --at:48%; isolation:isolate }
+#split .original { position:absolute; inset:0; background-image:url(before.webp); clip-path:inset(0 calc(100% - var(--at)) 0 0) }
+#split span { position:absolute; top:14px; left:16px; font-weight:600; border-radius:6px; font-size:13px; padding:4px 9px; background:#070c18b8; pointer-events:none }
+#split span+span { left:auto; right:16px }
+#split i { position:absolute; inset:0 auto 0 var(--at); width:2px; background:white; box-shadow:0 0 8px #0006; pointer-events:none }
+#split i b { position:absolute; left:1px; top:50%; transform:translate(-50%,-50%); background:white; color:var(--ink); border-radius:50%; font:600 23px/1 Arial,sans-serif; width:44px; height:44px; display:grid; place-items:center; white-space:pre; box-shadow:0 2px 15px #0004 }
+#slider { position:absolute; inset:0; margin:0; padding:0; opacity:0; height:100%; cursor:ew-resize; touch-action:pan-y }
+#split:focus-within i b { outline:3px solid var(--accent) }
+.compare-bottom p { margin-top:4px }
+#want { flex:none; max-width:48%; min-height:46px; border:none; border-radius:10px; font-size:15px; padding:12px 18px }
+#want.chosen { background:#242d3c }
+#sumText li,#done li,dialog li { display:flex; justify-content:space-between; gap:14px; font-size:14px; padding:4px 0 }
+li b { white-space:nowrap }
+#studioList b { white-space:normal }
+#sumText li b,#done li b { color:white; font-weight:550 }
+#review { display:none }
+aside { max-height:calc(100dvh - 48px); overflow-y:auto }
+#done ul,dialog ul { list-style:none; padding:12px 0; margin-top:12px }
+#done .loyalty { margin-top:18px; background:#182133 }
+.loyalty { background:radial-gradient(ellipse at 100% 90%,#164cad,transparent 70%),#0c1426 }
+.stamps { flex:none; gap:7px }
+.stamps span { width:30px; height:30px; display:grid; place-items:center; border:1px dashed #ffffff80; font-size:13px; color:#ddeaff; border-radius:50% }
+.stamps .earned { background:white; color:#0449ca }
+.stamps span:last-child { background:#ffda7a; color:#161929; font-size:17px; border:none }
+#club .hint { font-size:14px; margin:14px 0 0 }
+#availability { margin:0 0 14px; color:#046e4c; font-size:15px }
+#availability b { font-weight:550; display:block }
+#availability b::first-letter { text-transform:uppercase }
+#availability button,.try button { border:none; color:#065be3; font-weight:600; text-align:left }
+.try { grid-column:1/-1; padding:14px; background:var(--soft); border-radius:10px; font-size:14px }
+.try button { flex:none; max-width:50% }
+dialog { width:min(94vw,580px); padding:0; border:none; border-radius:20px; max-height:88dvh; color:var(--ink); overscroll-behavior:contain }
+dialog::backdrop { background:#02050bb0; backdrop-filter:blur(5px) }
+body:has(dialog[open]) { overflow:hidden }
+dialog header { position:sticky; top:0; background:white; padding:14px 24px; border-bottom:1px solid var(--line); z-index:1 }
+dialog h3 { font-size:23px; letter-spacing:-.04em }
+dialog header button { width:40px; height:40px; border-radius:50%; background:var(--soft); font-size:24px }
+#panelBody { padding:22px 24px }
+#panelBody p:not(.loyalty p) { font-size:14px; color:var(--muted); margin-bottom:18px }
+dialog .loyalty { flex-wrap:wrap; margin-bottom:16px }
+dialog .total { border-color:var(--line) }
+dialog .total b { color:var(--ink) }
+.history button { display:grid; gap:3px; padding:14px 0; width:100%; text-align:left; color:var(--blue); border-top:1px solid var(--line) }
+.history span { font-size:14px; color:var(--muted) }
+.kpis { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:20px }
+.kpis div { border-radius:12px; padding:12px 16px; background:#edf4ff }
+.kpis strong { display:block; font-size:26px; color:#0057dc }
+.step { margin-top:12px }
+.track { background:#e3eaf4; border-radius:8px; overflow:hidden; height:9px; margin:6px 0 1px }
+.fill { background:var(--blue); height:100% }
+.step small { font-size:12px }
+.statrow { font-size:15px }
+.details { margin-top:16px; padding-top:14px; border-top:1px solid var(--line); display:grid; gap:8px }
+.panel-actions { margin-top:22px; font-size:14px }
+.panel-actions button { padding:12px; border-radius:10px; background:var(--soft); color:#364152 }
+.panel-actions button:first-child { color:white; background:var(--blue) }
+@media(max-width:1160px) {
+  #plans button { padding-inline:12px }
+  .loyalty { flex-wrap:wrap }
+  .rec b { font-size:15px }
+  .rec small { font-size:12px }
+  #suggestions,#plans { gap:8px }
+  nav { gap:14px; font-size:13px }
+  .bar { gap:15px }
+}
+@media(max-width:980px) {
+  aside { max-height:none; overflow:visible; grid-template-columns:1fr auto auto }
+  #review { display:block; font-size:13px; color:#a6ceff; text-decoration:underline }
+  .pitch { padding-block:32px }
+  .lead { max-width:37vw }
+  #quick { font-size:13px }
+  .actions .btn { padding:0 15px; gap:10px; font-size:15px }
+}
+@media(max-width:760px) {
+  .pitch { padding-block:27px 22px }
+  .meta { margin-top:calc(69vw + 26px) }
+  .lead { max-width:380px }
+  .bar { gap:10px }
+  .testbar strong,.testbar button { gap:5px }
+  .testbar button { padding:10px 0 }
+  .testbar { font-size:12px }
+  .testbar .wrap { gap:15px }
+  .actions { gap:4.5vw; margin-top:16px }
+  #quick { margin-top:10px }
+  .booking h2 { font-size:clamp(30px,9vw,48px) }
+  .comparison { margin-top:10px }
+  .compare-top,.compare-bottom { padding:14px }
+  .compare-bottom { flex-direction:column; align-items:stretch }
+  #want { max-width:100% }
+  #review { grid-column:1; grid-row:3; text-align:left; font-size:12px }
+  #sumText { grid-column:1; grid-row:2 }
+  #go { grid-column:2; grid-row:2/4 }
+  aside { grid-template-columns:1fr auto; row-gap:3px; padding-block:10px calc(10px + env(safe-area-inset-bottom)) }
+  #upgrade,.loyalty { padding:16px }
+  #upgrade { flex-wrap:wrap }
+  #upgrade button { width:100% }
+}
+@media(max-width:600px) {
+  #plans { grid-template-columns:1fr; padding-top:0; gap:12px }
+  #plans button { grid-template-columns:1fr auto; grid-template-rows:auto auto; padding:15px 12px 15px 38px; gap:6px 10px }
+  #plans button:after { left:13px; top:21px }
+  #plans small { grid-column:1 }
+  #plans b { font-size:19px }
+  .plan-price { grid-column:2; grid-row:1/3; flex-direction:column; align-self:center; align-items:flex-end; padding:0; border:0; font-size:12px }
+  .plan-price strong { font-size:21px }
+  .best { right:12px; left:auto; top:-9px; font-size:10px; padding:3px 7px }
+  .rec button:first-child { padding:3px 3px 10px; border-radius:10px; gap:3px }
+  .rec button+button { position:static; width:calc(100% - 12px); margin:-40px 6px 6px; height:34px; border-radius:8px; background:#e7effd; color:#0459de; box-shadow:none }
+  .rec button:first-child { padding-bottom:45px }
+  .rec { display:flex; flex-direction:column }
+  .rec button+button { flex:none }
+  .rec b,.rec small { padding:0 3px }
+  .rec b { font-size:13px; overflow-wrap:anywhere }
+  .rec small { font-size:11px }
+  .thumb { border-radius:7px }
+  #suggestions { gap:5px }
+  .compare-top { font-size:14px }
+  .compare-top small { font-size:11px; text-align:right }
+  #split i b { width:36px; height:36px }
+  .stamps { gap:10px }
+  .stamps span { width:32px; height:32px }
+  .testbar { font-size:11px }
+  .testbar .wrap { gap:10px }
+  .testbar svg { width:14px }
+  .actions .btn { gap:9px; padding-inline:15px }
+  .actions .btn svg { width:19px }
+  .try { font-size:13px }
+  #panelBody,dialog header { padding:14px 16px }
+  .statrow { font-size:14px }
+  .kpis div { padding:10px }
+  .kpis small { font-size:12px }
+  .panel-actions { font-size:12px }
+}
+@media(max-width:375px) {
+  .testbar strong span { display:none }
+  .actions .btn { font-size:14px; padding-inline:11px }
+  .stamps { gap:6px }
+  .stamps span { width:28px; height:28px }
+  #next b { font-size:12px }
+}
+#related { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:16px; margin-top:12px; background:#edf5ff; border-radius:14px }
+#related p { font-size:14px; color:var(--muted) }
+#related button { background:var(--blue); color:white; padding:12px; white-space:nowrap; flex:none; border:none; border-radius:9px }
+#plans b,.plan-price strong,.rec b { font-weight:700 }
+#club,.optional,#results,#packages { scroll-margin-top:12px }
+@media (max-width:980px) {
+  input,form button,form summary { scroll-margin-block:24px 125px }
+}
