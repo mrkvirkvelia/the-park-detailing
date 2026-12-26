@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>The Park Detailing · V3 Demo</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Трёхфазная мойка The Park Detailing в Тбилиси, онлайн-запись. Проспект Чавчавадзе, 72А. Каждый день с 10:00 до 21:00.">
+<meta name="theme-color" content="#040609">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../snow.webp" as="image" fetchpriority="high">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../style.css?v=44d08c370c">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../v2/v2.css?v=layout1">
+<link rel="stylesheet" href="studio.css">
+</head>
+<body id="home">
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5.8-8 12-8 12S4 15.8 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+  <symbol id="time" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 6v6l4 2"/></symbol>
+  <symbol id="tel" viewBox="0 0 24 24"><path d="M4 3h4l2 5-2.5 2.5a16 16 0 0 0 6 6L16 14l5 2v4a2 2 0 0 1-2.3 2C10 21 3 14 2 5.3A2 2 0 0 1 4 3Z"/></symbol>
+  <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c-5 5-5 14 0 19 5-5 5-14 0-19Z"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="drops" viewBox="0 0 24 24"><path d="M12 15c0 6.6-10 6.6-10 0 0-2.6 5-8 5-8s5 5.4 5 8ZM20 8a3.5 3.5 0 1 1-7 0c0-1.7 3.5-6 3.5-6S20 6.3 20 8Zm-4 9a8 8 0 0 1 2.5-4s3 3.3 3 5a3 3 0 0 1-5 2.3"/></symbol>
+  <symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M8 15l3 3 5-5"/></symbol>
+</svg>
+<header class="top">
+  <div class="wrap bar">
+    <a class="logo" href="#home" aria-label="The Park Detailing"><img src="../logo.svg" alt="" width="90" height="57"><span>Detailing</span></a>
+    <nav id="nav">
+      <a href="#book" data-t="nav_book"></a><a href="#studio" data-t="nav_studio"></a>
+      <a href="#gifts" data-t="certs"></a><a href="#reviews" data-t="reviews"></a><a href="#visit" data-t="nav_visit"></a>
+    </nav>
+    <button class="account" id="historyBtn"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span data-t="account"></span><b id="visits"></b></button>
+    <details class="langs">
+      <summary><svg><use href="#globe"/></svg><span id="language"></span></summary>
+      <div><button data-lang="ka">ქართული</button><button data-lang="ru">Русский</button><button data-lang="en">English</button></div>
+    </details>
+    <button id="menu" aria-controls="nav" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></svg></button>
+  </div>
+</header>
+<main>
+<section class="hero">
+  <div class="stage" aria-hidden="true">
+    <img id="clean" src="../clean.webp" alt="" draggable="false">
+    <img id="snow" src="../snow.webp" alt="" fetchpriority="high" draggable="false">
+    <canvas id="surface" width="1816" height="866"></canvas>
+    <i class="headlamp"></i><i class="headlamp far"></i>
+  </div>
+  <div class="wrap pitch">
+    <div class="eyebrow"><span class="edition">V3 · DEMO</span><span data-t="eyebrow"></span></div>
+    <h1><span data-t="h1"></span><br><em data-t="h2"></em></h1>
+    <p class="lead" data-t="lead"></p>
+
+    <div class="actions">
+      <a class="btn" href="#book"><span data-t="cta"></span><svg><use href="#arrow"/></svg></a>
+      <a id="next" href="#schedule"></a>
+    </div>
+    <div class="meta">
+      <a href="#visit"><svg><use href="#pin"/></svg><span data-t="short_addr"></span></a>
+      <span><svg><use href="#time"/></svg><span data-t="daily"></span> 10:00–21:00</span>
+    </div>
+    <button id="rinse" hidden><svg><use href="#drops"/></svg><span data-t="rinse"></span></button>
+  </div>
+</section>
+
+<section id="clubStrip"><div class="wrap"><button id="openClub"><span>THE PARK CLUB</span><b data-t="quick"></b><span>↗</span></button></div></section>
+<section class="wrap booking" id="book">
+  <div id="done" hidden tabindex="-1"></div>
+  <div class="book-head"><h2 data-t="book_h"></h2><p class="demo" data-t="demo"></p></div>
+  <div id="steps"></div>
+  <form id="form" novalidate>
+    <div id="vehicle">
+      <div class="zoneHint" data-t="zoneHint"></div>
+      <div class="machine" id="machine"></div>
+      <div id="zones"></div>
+      <div id="zoneInfo"></div>
+    </div>
+    <div id="first">
+    <div id="garage"></div>
+    <fieldset><legend data-t="s_car"></legend><div class="cars" id="classes"></div></fieldset>
+    <label class="modelName"><span data-t="model"></span><input id="car" maxlength="48" autocomplete="off" placeholder="Porsche Taycan"></label>
+    <label class="remember"><input id="remember" type="checkbox"><span data-t="remember"></span></label>
+    </div>
+    <div id="second" hidden>
+    <fieldset id="packages">
+      <legend data-t="package"></legend>
+      <div id="plans"></div>
+      <div id="upgrade" hidden></div>
+    </fieldset>
+    <div id="premiumDeal" hidden></div>
+    <fieldset id="results">
+      <legend data-t="recommend"></legend>
+      <div id="suggestions"></div>
+      <div class="comparison">
+        <div class="compare-top"><strong data-t="compare"></strong><small data-t="example"></small></div>
+        <div id="split" class="rain">
+          <div class="result"></div>
+          <div class="original"></div>
+          <span data-t="before"></span><span data-t="after"></span>
+          <i aria-hidden="true"><b>‹ ›</b></i>
+          <input id="slider" type="range" min="0" max="100" value="48">
+        </div>
+        <div class="compare-bottom"><div><b id="resultName"></b><p id="reason"></p></div><button type="button" class="btn" id="want"></button></div>
+      </div>
+      <div id="related" hidden></div>
+    </fieldset>
+    <details class="optional"><summary><span data-t="all"></span><span id="count"></span></summary><p class="hint" data-t="s_extras_hint"></p><div class="extras" id="extras"></div></details>
+    </div>
+    <div id="third" hidden>
+    <fieldset id="club"><legend>The Park Club</legend>
+      <div id="offers"></div>
+      <p class="hint" data-t="clubNote"></p>
+    </fieldset>
+    <fieldset id="schedule">
+      <legend data-t="s_time"></legend>
+      <p id="availability" aria-live="polite"></p>
+      <div id="weekdays" aria-hidden="true"></div>
+      <div class="days" id="days"></div>
+      <p class="hint" data-t="pips"></p>
+      <div class="slots" id="slots" aria-live="polite"></div>
+    </fieldset>
+    <fieldset class="who" id="contact"><legend data-t="s_who"></legend>
+      <div class="try"><span data-t="dummy"></span><button type="button" data-t="fill" id="fill"></button></div>
+      <label><span data-t="f_name"></span><input id="name" autocomplete="off" maxlength="60" required></label>
+      <label><span data-t="f_phone"></span><input id="phone" type="tel" inputmode="tel" autocomplete="off" placeholder="+995 5__ __ __ __" maxlength="30" required></label>
+
+      <label><span data-t="f_note"></span><input id="note" maxlength="400" autocomplete="off"></label>
+    </fieldset>
+    </div>
+  </form>
+  <aside id="sum" class="before-form"><button id="back" type="button"></button><h3><svg><use href="#calendar"/></svg><span data-t="summary"></span></h3><div id="sumText" aria-live="polite"></div><button type="button" id="review" data-t="review"></button><p id="err" role="alert"></p><button class="btn" form="form" id="go"></button></aside>
+</section>
+
+<section class="studio" id="studio"><div class="wrap studio-grid">
+  <figure class="studioExample"><img src="../polish.webp" width="900" height="1125" loading="lazy" alt=""><figcaption data-t="example"></figcaption></figure>
+  <div>
+  <h2 data-t="studio_h"></h2><p data-t="studio_p"></p>
+  <ul id="studioList"></ul>
+  <a class="btn" href="tel:+995596502222"><span data-t="call"></span> +995 596 50 22 22</a>
+</div></div></section>
+
+<section class="wrap" id="reviews">
+  <div class="sectionTitle"><h2 data-t="reviews"></h2>
+    <a target="_blank" rel="noopener" href="https://madloba.info/tbilisi/avtomoyki-i-khimchistka-avtomobiley/the-park-detailing-and-car-wash/">★ 4.8 / 5 · Madloba ↗</a>
+  </div>
+  <div class="quotes">
+    <figure lang="ru"><blockquote>Качественная мойка и детайлинг автомобилей. Очень доволен результатом!</blockquote><figcaption>Benyamin Mousavipour · 05.06.2026</figcaption></figure>
+    <figure lang="ka"><blockquote>დახვეწილი მომსახურება და მაღალი ხარისხი.</blockquote><figcaption>Vladimer · 26.03.2026</figcaption></figure>
+    <figure lang="ru"><blockquote>Ребята сделали свою работу отлично, сдали машину вовремя, а атмосфера очень приятная.</blockquote><figcaption>Arno Grigoryan · 12.03.2026</figcaption></figure>
+  </div>
+  <div class="sources"><span data-t="source"></span><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=The+Park+Detailing+and+Car+Wash+72A+Chavchavadze+Tbilisi">Google Maps ↗</a>
+  <a href="https://yandex.com/maps/org/the_park/80836004275/" target="_blank" rel="noopener" data-t="listing"></a></div>
+</section>
+<section id="gifts"><div class="wrap giftGrid">
+  <div><div class="eyebrow">THE PARK · GIFT CARD</div><h2 data-t="certs"></h2><p data-t="giftDemo"></p>
+    <div id="amounts"></div>
+    <label><span data-t="recipient"></span><input id="recipient" maxlength="40" autocomplete="off"></label>
+    <label><span data-t="greeting"></span><textarea id="greeting" maxlength="120" rows="2"></textarea></label>
+    <button class="btn" id="createGift" data-t="makeGift"></button>
+  </div>
+  <div id="cardPreview"></div>
+</div></section>
+<section class="wrap visit" id="visit">
+  <div class="addr"><h2 data-t="addr_h"></h2><p class="big" data-t="addr"></p><p data-t="entry"></p><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=41.7108206,44.7547378" data-t="route"></a></div>
+  <div><h2 data-t="visit_h"></h2><p class="big">10:00–21:00</p><p data-t="visit_p"></p></div>
+  <div><h2 data-t="phone_h"></h2><p class="big"><a href="tel:+995596502222">596 50 22 22</a></p><p data-t="phone_p"></p></div>
+</section>
+</main>
+<footer><div class="wrap"><span>© The Park Detailing</span><button id="statsBtn" data-t="analytics"></button><span data-t="city"></span><a href="#home" aria-label="The Park Detailing"><svg><use href="#arrow"/></svg></a></div></footer>
+<dialog id="panel" aria-labelledby="panelTitle">
+  <header><h3 id="panelTitle"></h3><button type="button" autofocus id="close">×</button></header>
+  <div id="panelBody"></div>
+</dialog>
+<script src="../v2/catalog.js"></script>
+<script src="../v2/translations.js"></script>
+<script src="copy.js"></script>
+<script src="offers.js"></script>
+<script src="metrics.js"></script>
+<script src="app.js"></script>
+<script src="../rinse.js"></script>
+</body>
+</html>

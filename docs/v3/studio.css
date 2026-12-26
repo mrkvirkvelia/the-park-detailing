@@ -1,0 +1,240 @@
+/* V3 — dark studio, light booking desk */
+:root { --blue:#075ef4; --accent:#358aff }
+.top { background:#040609 }
+nav { font-size:clamp(14px,1.04vw,17px); gap:2.1vw }
+nav a:first-child::after { display:none }
+.account,.edition,.account b,.zoneButtons,.garageRow,.messengers,.messageTabs,#amounts,.sectionTitle,.sources,.statusHead,#openClub,.receiptHead,#premiumDeal { display:flex; align-items:center }
+.account { gap:8px; padding:10px 16px; font-weight:550; font-size:14px; border:1px solid #ffffff45; border-radius:30px; transition:background .2s }
+.account:hover { background:#1b2331 }
+.account svg { width:18px }
+.account b { background:var(--blue); color:white; border-radius:50%; font-size:12px; min-width:20px; height:20px; justify-content:center }
+.account b:empty { display:none }
+.edition { font-size:11px; font-weight:650; border:1px solid #479aff88; border-radius:7px; color:#81bbff; letter-spacing:.09em; padding:4px 8px; background:#076fee1a }
+.pitch { padding-top:clamp(54px,5vw,82px) }
+h1 { margin-top:.27em }
+.actions { margin-top:2.4vw }
+.meta { margin-top:4.3vw }
+.headlamp { position:absolute; pointer-events:none; left:76.5%; top:43%; width:22%; aspect-ratio:1; transform:translate(-50%,-50%); mix-blend-mode:screen;
+ background:radial-gradient(ellipse,#fff 1%,#93cfffaa 9%,#1578ff47 37%,transparent 67%); opacity:.18; animation:lights 1.65s ease-out }
+.headlamp.far { left:40.3%; top:46%; width:11% }
+@keyframes lights { 0%,22% {opacity:0} 31% {opacity:.95} 38% {opacity:.5} 46% {opacity:1} 100% {opacity:.18} }
+#clubStrip { background:#0b111d; color:white; border-bottom:1px solid #ffffff14 }
+#openClub { width:100%; gap:25px; padding-block:17px; text-align:left }
+#openClub span:first-child { font:var(--head); font-size:24px; color:#92b9ff; letter-spacing:.04em }
+#openClub b { font-weight:500 }
+#openClub span:last-child { flex:none; margin-left:auto; font-size:23px }
+#openClub:hover { color:#83bcff }
+.booking { grid-template-columns:minmax(0,1fr) minmax(275px,25%); gap:30px 32px; align-items:start; padding-block:65px 84px }
+.booking[data-step="1"],.booking[data-step="2"] { grid-template-columns:1fr }
+.book-head h2 { font-size:clamp(44px,4.5vw,74px) }
+#steps { grid-column:1/-1; display:grid; grid-template-columns:repeat(3,1fr); gap:8px }
+#steps button { display:flex; text-align:left; gap:12px; align-items:center; padding:10px 0 15px; font-weight:600; font-size:17px; color:var(--muted); border-bottom:3px solid var(--line) }
+#steps button:focus-visible { outline-offset:-2px; border-radius:6px }
+#steps b { font-size:13px; border-radius:50%; background:#eff2f6; display:grid; place-items:center; width:32px; height:32px; flex:none }
+#steps [aria-current],#steps button:hover { color:var(--blue); border-color:var(--blue) }
+#steps [aria-current] b { color:white; background:var(--blue) }
+#form { display:grid; grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr); align-items:start; gap:3vw }
+[data-step="3"] #form { display:block }
+.booking.is-done #steps,.booking.is-done #form,.booking.is-done #sum { display:none }
+#sum.before-form { visibility:hidden }
+#form legend::before,#form .optional summary::before { content:none }
+#first,#second { min-width:0 }
+#first { align-self:center }
+.modelName { margin-top:24px }
+.remember { display:flex; align-items:center; margin-top:13px; gap:9px; color:var(--muted); cursor:pointer }
+.remember input { appearance:auto; -webkit-appearance:checkbox; accent-color:var(--blue); margin:0; width:18px; min-height:18px }
+#garage { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:20px }
+#garage button,.addCar button { padding:10px 14px; font-size:14px; color:var(--blue); background:#edf5ff; border-radius:10px }
+#results,#contact { margin-top:28px; border-top:1px solid var(--line); padding-top:25px }
+#plans button { padding-inline:12px }
+#plans .best { font-size:11px; padding:5px 8px; left:9px }
+#premiumDeal { justify-content:space-between; gap:14px; padding:16px; background:#0a1529; border-radius:14px; margin-top:12px; color:white }
+#premiumDeal p,.quotesNote { font-size:14px; color:#b6c7de }
+#premiumDeal button { flex:none; max-width:50%; color:#fff; background:#075ef4; padding:11px 13px; border-radius:10px; border:0; font-size:14px }
+#vehicle { overflow:hidden; border-radius:20px; position:sticky; top:20px; background:#040609; color:white; padding:0 18px 16px; box-shadow:0 16px 32px -24px #0c326691 }
+.zoneHint { font-size:13px; padding-top:14px; text-align:center; color:#bccae0 }
+.carEditor { display:grid; gap:18px }
+.carEditor select { font:inherit; width:100%; border-radius:10px; padding:12px; background:white; border:1px solid var(--line) }
+.machine { position:relative; aspect-ratio:2.01; background: url(config.webp) center var(--row,0%) / 100% auto no-repeat; isolation:isolate; overflow:hidden }
+.type1 { --row:50% }
+.type2 { --row:100% }
+#machine { margin:0 -18px; mask-image:linear-gradient(0deg,transparent,#000 8%,#000 99%,transparent) }
+#machine .pin { position:absolute; width:34px; height:34px; display:grid; place-items:center; font-size:23px; font-weight:400; border-radius:50%; border:1px solid #fff; background:#030b1dbf; color:white; transform:translate(-50%,-50%); box-shadow:0 0 0 5px #ffffff2e; line-height:1; backdrop-filter:blur(6px) }
+#machine .pin:is(:hover,[aria-pressed=true]) { background:var(--blue); box-shadow:0 0 0 6px #1985ff50 }
+.spot { position:absolute; width:35%; aspect-ratio:1.55; background:radial-gradient(ellipse,#6adfffcc,#007aff88 36%,transparent 71%); pointer-events:none; mix-blend-mode:screen; transform:translate(-50%,-50%); animation:shine .45s ease-out }
+[data-zone=rims] .spot { width:24%; aspect-ratio:.75 }
+[data-zone=glass] .spot { transform:translate(-50%,-50%) rotate(-16deg); aspect-ratio:2.5 }
+.coat { position:absolute; inset:0; pointer-events:none; mix-blend-mode:screen; background:linear-gradient(112deg,transparent 26%,#a9dfff26 37%,#edffffa1 45%,transparent 54%) 120% 0 / 300% 100%; animation:coat 2s ease-out }
+@keyframes coat { from { background-position:110% 0 } to { background-position:-30% 0 } }
+@keyframes shine { from { opacity:.12 } to { opacity:1 } }
+#zones { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:5px; padding-block:8px 14px }
+#zones button,.zoneButtons button,.messageTabs button,.messengers a,.share>button,.play { background:#1b2434; border-radius:9px; font-size:14px; color:white; padding:11px 8px; border:1px solid transparent; font-weight:500 }
+#zones [aria-pressed=true],.zoneButtons [aria-pressed=true],.messageTabs [aria-pressed=true],.play { color:white!important; background:var(--blue)!important; box-shadow:none!important }
+#zoneInfo { border-top:1px solid #ffffff2b; padding-top:13px }
+#zoneInfo small { color:#c0cbda; display:block; margin-bottom:12px }
+.zoneButtons { gap:8px }
+.zoneButtons button { flex:1; border-color:#ffffff40; background:#091120 }
+[data-step="1"] aside,[data-step="2"] aside { top:auto; bottom:16px; z-index:3; display:flex; align-items:center; padding:16px 20px; gap:20px; box-shadow:0 14px 24px #0001; max-height:none; overflow:visible }
+:is([data-step="1"],[data-step="2"]) aside :is(ul,h3) { display:none }
+:is([data-step="1"],[data-step="2"]) #sumText { display:flex; flex-wrap:wrap; align-items:center; flex:1; gap:4px 20px }
+:is([data-step="1"],[data-step="2"]) .total { padding:0; border:none; margin-left:auto; gap:14px }
+:is([data-step="1"],[data-step="2"]) #review { display:block; text-decoration:underline; font-size:14px; color:#ccdfff }
+.quotesNote { width:100%; font-size:13px }
+#back { text-align:left; font-size:15px; color:#bcd5ff }
+#go { min-width:190px }
+#club .loyalty { flex-wrap:wrap }
+#done { padding:clamp(24px,3.5vw,60px); max-width:1060px; margin:auto }
+.receiptHead { gap:25px; justify-content:space-between }
+.receiptHead h2 { font-size:clamp(34px,4vw,60px) }
+.receiptHead .machine { flex:0 0 38%; border-radius:16px; animation:shine .9s }
+.receiptHead p,.share p { font-size:14px; color:#bdcbe0 }
+.realBooking { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-top:20px; padding-top:18px; border-top:1px solid #ffffff30; font-size:15px }
+.realBooking a { display:inline-block; padding:12px 16px; border-radius:10px; background:var(--blue); font-weight:600 }
+.tracker,.share { padding:22px; margin-top:24px; border:1px solid #ffffff29; border-radius:16px; background:#111c2e }
+.statusHead { justify-content:space-between; gap:12px }
+.statusHead small { color:#bcd3fa }
+.tracker ol { display:grid; grid-template-columns:repeat(auto-fit,minmax(90px,1fr)); padding:0; gap:10px; margin:10px 0 0 }
+#done .tracker li { flex-direction:column; justify-content:flex-start; gap:9px; font-size:13px; color:#aebfd8 }
+.tracker li i { display:grid; place-items:center; width:26px; height:26px; font-style:normal; border-radius:50%; background:#263954 }
+#done .tracker .now { color:white }
+.tracker .now i { background:var(--blue) }
+.tracker .past i { background:#9ee9c9; color:#072a21 }
+.tracker progress { width:100%; height:7px; accent-color:var(--accent); margin-top:22px }
+.play { flex:none; max-width:46%; padding-inline:16px }
+.messageTabs,.messengers { gap:8px; flex-wrap:wrap; margin:14px 0 }
+.messengers a,.share>button { background:#233451; padding:10px 15px }
+.messageText { white-space:pre-line; font-size:15px; color:#dbe7ff; border-left:2px solid #458eff; padding-left:14px }
+.garageRow { gap:10px; padding:10px 0; border-bottom:1px solid var(--line) }
+.garageRow .machine { width:25%; border-radius:12px; flex:none }
+.garageRow button { text-align:left; font-weight:600 }
+.garageRow small { display:block; color:var(--blue) }
+.garageRow button:last-child { margin-left:auto; font-size:13px; color:var(--muted); flex:none }
+.addCar { margin:10px 0 24px }
+.history { margin:14px 0 22px }
+#statsBtn { color:#93bbff }
+#reviews,.giftGrid { padding-block:clamp(48px,6vw,92px) }
+.sectionTitle { justify-content:space-between; gap:20px }
+.sectionTitle a { color:#075add; background:#eff5ff; font-weight:600; padding:12px 16px; border-radius:12px }
+.quotes { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin:30px 0 20px }
+.quotes figure { display:flex; flex-direction:column; gap:28px; margin:0; padding:24px; background:#f2f5fa; border-radius:16px }
+.quotes blockquote { font-size:clamp(17px,1.35vw,22px); letter-spacing:-.025em; margin:0 }
+.quotes figcaption { margin-top:auto; color:var(--muted); font-size:14px }
+.sources { flex-wrap:wrap; gap:12px 24px; font-size:14px; color:var(--muted) }
+.sources a { color:#0859d7 }
+#gifts { background:radial-gradient(ellipse at 85% 80%,#102c5c,#060a13 58%); color:white }
+.giftGrid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.12fr); align-items:center; gap:7vw }
+.giftGrid .eyebrow { color:#86b5ff; margin-bottom:16px }
+.giftGrid p { max-width:50ch; font-size:15px; color:#bdcbe3; margin:14px 0 20px }
+.giftGrid label { margin:15px 0; color:#d5e2f9 }
+.giftGrid input,.giftGrid textarea { resize:vertical; font:inherit; font-size:16px; color:white; border-radius:10px; padding:11px 14px; background:#101a2a; border:1px solid #ffffff33; width:100% }
+.giftGrid textarea::placeholder { color:#98a6bd }
+#amounts { gap:8px }
+#amounts button { background:#142035; font-weight:600; font-size:17px; padding:12px 0; flex:1; border-radius:9px }
+#amounts [aria-pressed=true] { background:var(--blue) }
+.voucher { stroke:none; display:block; width:100%; height:auto; filter:drop-shadow(0 15px 30px #0002) }
+.voucher text { line-height:1 }
+#panelBody .voucher { margin-bottom:15px }
+#panelBody .btn { width:100% }
+#panelBody .messengers a { background:#eef4ff; color:#044cc9 }
+#panelBody .messengers { margin-bottom:0 }
+@media(min-width:981px) and (max-width:1190px) {
+  .bar { gap:12px }
+  nav { gap:14px; font-size:13px }
+  .account { font-size:13px; padding:9px 10px }
+  #form { grid-template-columns:.8fr 1.2fr; gap:24px }
+  #zones button { font-size:12px; padding-inline:1px }
+  #plans b { font-size:18px }
+  #plans .best { font-size:10px }
+}
+@media(max-width:980px) {
+  .booking { grid-template-columns:100%; padding-block:40px 0; gap:24px }
+  #form { grid-template-columns:100%; gap:24px }
+  #steps { margin-inline:var(--gutter) }
+  #first:not([hidden]),#second:not([hidden]) { display:contents }
+  #garage,#first fieldset,#packages,#premiumDeal { order:-1; margin:0 }
+  #first .modelName,#first .remember,#results,.optional { margin-top:0 }
+  #first .remember { margin-top:-12px }
+  #vehicle { position:relative; top:auto; width:100% }
+  #machine { max-width:640px; margin:auto }
+  .actions { margin-top:20px }
+  .meta { margin-top:40px }
+  .booking aside,.booking[data-step] aside { display:grid; position:sticky; top:auto; bottom:0; padding:12px var(--gutter) calc(12px + env(safe-area-inset-bottom)); border-radius:17px 17px 0 0; grid-template-columns:1fr auto; gap:4px 15px }
+  .booking.is-done aside { display:none }
+  .booking.is-done { padding-bottom:34px }
+  #back { grid-column:1; grid-row:2; font-size:13px }
+  #err { grid-row:1; grid-column:1/-1 }
+  #sumText { grid-column:1; grid-row:3 }
+  .booking[data-step] #sumText { gap:2px 10px }
+  .booking[data-step] .total { margin:0; gap:0 }
+  #go { grid-column:2; grid-row:2/5; min-width:0; width:clamp(142px,44vw,205px); padding:9px 12px; font-size:15px }
+  .booking[data-step] #review { grid-column:1; grid-row:4; text-align:left; font-size:12px }
+  #sumText .quotesNote { display:none }
+  .quotes { gap:10px }
+  .quotes figure { padding:16px }
+  .giftGrid { gap:4vw }
+  .giftGrid h2 { font-size:4.9vw }
+  .book-head h2 { font-size:42px }
+  .studio h2 { font-size:39px }
+}
+@media(max-width:760px) {
+  .account { margin-left:auto; gap:5px; padding:8px 10px }
+  .account span { display:none }
+  .account svg { width:17px; height:18px }
+  .pitch { padding-block:26px 22px }
+  .meta { margin-top:calc(69vw + 26px) }
+  .edition { font-size:9px; padding:3px 6px; flex:none }
+  .eyebrow { gap:9px; font-size:10px; letter-spacing:.09em }
+  .actions { margin-top:17px }
+  .booking { gap:20px }
+  .book-head { gap:10px }
+  .book-head h2 { font-size:clamp(33px,9vw,44px) }
+  #steps { gap:5px }
+  #steps button { font-size:13px; flex-direction:column; align-items:flex-start; gap:6px; padding-block:0 10px }
+  #steps span { font-size:clamp(11px,3.15vw,15px) }
+  #steps b { width:auto; height:auto; background:transparent!important; color:inherit!important }
+  #steps [aria-current] b { color:var(--blue)!important }
+  #vehicle { border-radius:16px; padding-inline:12px }
+  #machine { margin-inline:-12px; max-width:none }
+  #machine .pin { width:29px; height:29px; font-size:20px }
+  #zones { gap:4px }
+  #zones button { font-size:clamp(11px,3vw,14px); padding-inline:1px }
+  #zoneInfo small { font-size:13px }
+  .zoneButtons button { font-size:13px }
+  #openClub { padding-block:12px; gap:12px; font-size:13px }
+  #openClub span:first-child { font-size:17px; flex:none }
+  #openClub span:last-child { font-size:18px }
+  #plans .best { left:auto; right:9px }
+  #plans button { padding-left:38px }
+  .receiptHead { flex-direction:column-reverse; align-items:stretch }
+  .receiptHead .machine { flex:auto; width:100% }
+  .tracker,.share { padding:15px }
+  .tracker ol { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .statusHead { flex-wrap:wrap }
+  .play { max-width:100% }
+  .sectionTitle,.sources { align-items:flex-start; flex-direction:column; gap:14px }
+  .quotes { grid-template-columns:1fr; margin-top:18px }
+  .quotes figure { gap:12px }
+  .giftGrid { grid-template-columns:1fr; gap:28px }
+  .giftGrid h2 { font-size:clamp(35px,8.5vw,50px) }
+  .giftGrid .btn { width:100% }
+  footer .wrap { flex-wrap:wrap }
+  footer span+span { display:none }
+}
+@media(min-width:601px) and (max-width:760px) {
+  #plans button { padding-inline:14px }
+  #plans .best { left:6px; right:auto }
+}
+@media(max-width:375px) {
+  .bar { gap:6px }
+  .logo span { font-size:13px }
+  .account { padding-inline:7px }
+  .eyebrow { font-size:9px }
+  #sumText .t { font-size:12px }
+  #go { font-size:13px }
+}
+@media(prefers-reduced-motion:reduce) { .headlamp { opacity:.16 } }
+.studioExample { margin:0; position:relative; align-self:stretch }
+.studioExample img { display:block }
+.studioExample figcaption { position:absolute; bottom:14px; left:14px; font-size:12px; color:white; padding:5px 9px; background:#040609db; border-radius:6px }
+
+#sumText li b,#done li b,dialog li b { flex:none }
